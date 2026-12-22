@@ -35,9 +35,9 @@ Then visit http://localhost:8000.
 ## Publish with GitHub Pages
 
 1. Open repository **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then save.
-4. Wait for the Pages deployment to complete. The expected project URL is:
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. The repository now includes `.github/workflows/deploy.yml`; each push to `main` will trigger deployment.
+4. Wait for the Pages deployment workflow to complete. The expected project URL is:
    https://zulqarnaincxs.github.io/twin-city-ssgc/
 
 A GitHub Actions workflow can be added later if a custom build process is introduced; this site currently needs no build step.
