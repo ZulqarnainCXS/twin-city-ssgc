@@ -1,6 +1,5 @@
-// Add the verified company WhatsApp number in international format, digits only.
-// Example: 923001234567. Leave blank until the official number is confirmed.
-const WHATSAPP_NUMBER = "";
+// Official company WhatsApp number, international format, digits only.
+const WHATSAPP_NUMBER = "923065720518";
 
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav-links");
@@ -21,13 +20,6 @@ document.querySelector("#year").textContent = new Date().getFullYear();
 
 document.querySelector("#enquiry-form")?.addEventListener("submit", (event) => {
   event.preventDefault();
-  const note = document.querySelector("#form-note");
-  if (!WHATSAPP_NUMBER) {
-    note.textContent = "The enquiry form is ready. The official WhatsApp number must be added before messages can be sent. Please contact the company through its confirmed contact channel.";
-    note.setAttribute("role", "status");
-    return;
-  }
-
   const form = new FormData(event.currentTarget);
   const message = [
     "Twin City SSGC — Security Enquiry",
@@ -38,5 +30,14 @@ document.querySelector("#enquiry-form")?.addEventListener("submit", (event) => {
     "Details: " + (form.get("details") || "Not provided")
   ].join("\n");
 
-  window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+  const whatsappUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+  const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  const note = document.querySelector("#form-note");
+  if (!opened) {
+    note.textContent = "Your browser blocked the WhatsApp window. Please allow pop-ups and submit again, or message us directly on WhatsApp.";
+    note.setAttribute("role", "status");
+  } else {
+    note.textContent = "Your enquiry has been prepared in WhatsApp. Please review and press Send to submit it.";
+    note.setAttribute("role", "status");
+  }
 });
